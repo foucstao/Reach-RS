@@ -1,0 +1,22 @@
+from typing import List, Optional
+import torch
+import torch.nn as nn
+
+class MLP(nn.Module):
+
+    def __init__(self, input_dim: int, hidden_dims: List[int]=None, output_dim: Optional[int]=None, norm: str='LayerNorm', activation: str='SiLU'):
+        super().__init__()
+        norm = getattr(nn, norm)
+        activation = getattr(nn, activation)
+        layers = []
+        last_dim = input_dim
+        for next_dim in hidden_dims:
+            layers += [nn.Linear(last_dim, next_dim, bias=False), norm(next_dim), activation()]
+            last_dim = next_dim
+        if output_dim:
+            layers.append(nn.Linear(last_dim, output_dim))
+        self.layers = nn.Sequential(*layers)
+
+    def forward(self, input_: torch.Tensor) -> torch.Tensor:
+        out_ = self.layers(input_)
+        return out_
