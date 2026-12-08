@@ -1,0 +1,44 @@
+agent:
+  discount_gamma: 0.99
+  ref_discount: 0.99
+  phi_penalty: 0.5
+  soft_update_tau: 0.05
+  gae_lambda: 0.97
+  clip_ratio_eps: 0.2
+  dual_clip_ratio: 3.0
+  max_grad_norm: 0.5
+  entropy_coef: 0.0
+  obs_normalizer: MeanStdNormalizer
+network:
+  actor_lr: 0.0003
+  critic_lr: 0.001
+  ref_lr: 0.001
+  ref_hidden_dim: [256, 256]
+  actor_hidden_dim: [256, 256]
+  r_critic_hidden_dim: [256, 256]
+  c_critic_hidden_dim: [256, 256]
+  repr_type: PPOReachRS
+env:
+  name: SafetyPointButton1Gymnasium-v0
+  num_env_train: 32
+  num_env_test: 16
+trainer:
+  replay_size: 50000
+  warmup_episode: 16
+  epoch: 25
+  step_per_epoch: 2500
+  collect_episode_per_step: 32
+  train_repeat: 2
+  batch_size: 64
+  test_episode: 10
+  writer_dir: outputs/logs
+  model_dir: outputs/models
+Lagrangian:
+  init_lagrg: 0.0
+  KP: 0.02
+  KI: 0.005
+  KD: 0.01
+  max_lambda: 1.0
+  constraint_threshold: 10
+misc:
+  seed: 100

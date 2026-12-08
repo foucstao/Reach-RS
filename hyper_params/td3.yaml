@@ -1,0 +1,43 @@
+agent:
+  discount_gamma: 0.99
+  ref_discount: 0.99
+  soft_update_tau: 0.05
+  explore_noise_std: 0.05
+  phi_penalty: 0.5
+  policy_noise: 0.2
+  noise_clip: 0.5
+  update_actor_freq: 2
+  nstep_return: 5
+  obs_normalizer: MeanStdNormalizer
+network:
+  actor_lr: 0.0003
+  critic_lr: 0.0003
+  ref_lr: 0.0003
+  actor_hidden_dim: [256, 256]
+  ref_hidden_dim: [256, 256]
+  r_critic_hidden_dim: [256, 256]
+  c_critic_hidden_dim: [256, 256]
+  repr_type: TD3ReachRS
+env:
+  name: SafetyPointButton1Gymnasium-v0
+  num_env_train: 8
+  num_env_test: 1
+trainer:
+  replay_size: 200000
+  warmup_episode: 16
+  epoch: 25
+  grad_step_per_epoch: 2500
+  collect_len_per_step: 32
+  batch_size: 256
+  test_episode: 10
+  writer_dir: outputs/logs
+  model_dir: outputs/models
+Lagrangian:
+  init_lagrg: 0.0
+  KP: 0.02
+  KI: 0.005
+  KD: 0.01
+  max_lambda: 0.75
+  constraint_threshold: 10
+misc:
+  seed: 100
